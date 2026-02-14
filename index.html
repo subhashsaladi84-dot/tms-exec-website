@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Subhash Saladi Initiative | Medical Advocacy & Patient Support</title>
+  <meta name="description" content="A nonprofit initiative advancing medical advocacy, patient navigation, and equitable access to care." />
+
+  <style>
+    :root{
+      --bg: #070A12;
+      --bg2:#0B1222;
+      --card: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --muted2: rgba(255,255,255,.55);
+      --accent: #5EEAD4;     /* teal */
+      --accent2:#60A5FA;     /* blue */
+      --accent3:#A78BFA;     /* violet */
+      --shadow: 0 20px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(94,234,212,.20), transparent 55%),
+        radial-gradient(900px 600px at 90% 0%, rgba(96,165,250,.18), transparent 52%),
+        radial-gradient(1000px 800px at 50% 110%, rgba(167,139,250,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .glass{
+      background:var(--card);
+      border:1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    /* ---------- top nav ---------- */
+    header{
+      position:sticky; top:0; z-index:50;
+      background: linear-gradient(to bottom, rgba(7,10,18,.88), rgba(7,10,18,.55));
+      border-bottom:1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(14px);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; min-width: 240px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:14px;
+      display:grid; place-items:center;
+      background:
+        radial-gradient(16px 16px at 30% 30%, rgba(94,234,212,.95), transparent 55%),
+        radial-gradient(18px 18px at 70% 70%, rgba(96,165,250,.9), transparent 55%),
+        linear-gradient(135deg, rgba(94,234,212,.25), rgba(96,165,250,.22), rgba(167,139,250,.18));
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .brand strong{display:block; font-size:14px; letter-spacing:.2px}
+    .brand span{display:block; font-size:12px; color:var(--muted)}
+    nav{
+      display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; align-items:center;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--muted);
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid transparent;
+      transition: .2s ease;
+      font-weight:600;
+      font-size:13px;
+    }
+    nav a:hover{
+      color:var(--text);
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.10);
+      transform: translateY(-1px);
+    }
+    .nav-cta{
+      text-decoration:none;
+      font-weight:800;
+      color:#071018;
+      padding:10px 14px;
+      border-radius:14px;
+      border:0;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 18px 40px rgba(94,234,212,.12);
+      transition: .2s ease;
+      margin-left:6px;
+    }
+    .nav-cta:hover{transform: translateY(-1px); filter:saturate(1.05)}
+    .burger{display:none}
+    @media (max-width: 920px){
+      nav{display:none}
+      .burger{
+        display:inline-flex; align-items:center; justify-content:center;
+        width:44px; height:44px; border-radius:14px;
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.10);
+        color: var(--text);
+        cursor:pointer;
+      }
+      .brand{min-width:auto}
+    }
+
+    /* ---------- mobile menu ---------- */
+    .mobile{
+      display:none;
+      padding: 0 0 16px 0;
+    }
+    .mobile .panel{
+      border-radius: 16px;
+      padding: 10px;
+    }
+    .mobile a{
+      display:block;
+      padding: 12px 12px;
+      border-radius: 12px;
+      text-decoration:none;
+      color: var(--muted);
+      font-weight:700;
+      border:1px solid transparent;
+    }
+    .mobile a:hover{background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.10); color:var(--text)}
+    .mobile .ctaRow{display:flex; gap:10px; padding: 10px 12px 4px}
+    .mobile .ctaRow a{
+      flex:1;
+      text-align:center;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color: var(--text);
+    }
+    .mobile .ctaRow a.primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border:0;
+      color:#071018;
+    }
+
+    /* ---------- sections & transitions ---------- */
+    section{padding: 54px 0}
+    .divider{
+      height:1px; width:100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+    }
+
+    .reveal{
+      opacity:0;
+      transform: translateY(22px);
+      filter: blur(6px);
+      transition: opacity .8s ease, transform .8s ease, filter .8s ease;
+      will-change: opacity, transform, filter;
+    }
+    .reveal.show{
+      opacity:1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* ---------- hero ---------- */
+    .hero{
+      padding: 54px 0 34px;
+      position: relative;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px){
+      .heroGrid{grid-template-columns:1fr}
+    }
+
+    .heroCard{
+      border-radius: var(--radius2);
+      padding: 28px;
+      position:relative;
+      overflow:hidden;
+    }
+    .heroCard:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(800px 260px at 20% 0%, rgba(94,234,212,.16), transparent 60%),
+        radial-gradient(700px 220px at 90% 20%, rgba(96,165,250,.14), transparent 60%),
+        radial-gradient(900px 260px at 50% 110%, rgba(167,139,250,.12), transparent 60%);
+      pointer-events:none;
+    }
+    .heroKicker{
+      display:inline-flex; gap:8px; align-items:center;
+      padding: 8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-weight:700;
+      font-size: 13px;
+      position:relative;
+    }
+    h1{
+      margin: 14px 0 10px;
+      font-size: 44px;
+      line-height:1.05;
+      letter-spacing: -0.7px;
+      position:relative;
+    }
+    @media (max-width: 520px){ h1{font-size: 36px} }
+    .heroSub{
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 60ch;
+      position:relative;
+      margin:0;
+    }
+    .heroActions{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top: 18px;
+      position:relative;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      text-decoration:none;
+      font-weight:800;
+      transition:.2s ease;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(94,234,212,.22); box-shadow: 0 0 0 8px rgba(94,234,212,.10)}
+    .btn.primary{
+      border:0;
+      color:#071018;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 18px 40px rgba(96,165,250,.10);
+    }
+    .btn.primary:hover{box-shadow: 0 20px 50px rgba(94,234,212,.14)}
+    .mini{
+      margin-top: 16px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      position:relative;
+    }
+    .pill{
+      padding: 9px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(7,10,18,.35);
+      color: var(--muted);
+      font-weight:800;
+      font-size: 12px;
+    }
+
+    /* ---------- image card ---------- */
+    .photoCard{
+      border-radius: var(--radius2);
+      overflow:hidden;
+      position:relative;
+      min-height: 340px;
+    }
+    .photoCard img{
+      width:100%; height:100%;
+      object-fit: cover;
+      display:block;
+      transform: scale(1.02);
+      filter: saturate(1.05) contrast(1.02);
+    }
+    .photoShade{
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(7,10,18,.05), rgba(7,10,18,.85)),
+        radial-gradient(600px 260px at 20% 0%, rgba(94,234,212,.16), transparent 65%);
+    }
+    .photoOverlay{
+      position:absolute; left:18px; right:18px; bottom:16px;
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .impactRow{
+      display:grid; grid-template-columns: repeat(3,1fr);
+      gap:10px;
+    }
+    @media (max-width: 520px){ .impactRow{grid-template-columns:1fr} }
+    .impact{
+      border-radius: 16px;
+      padding: 12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+    }
+    .impact .num{font-size:20px; font-weight:900}
+    .impact .lab{color:var(--muted); font-weight:700; font-size:12px; margin-top:2px}
+
+    /* ---------- cards / grids ---------- */
+    .grid2{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    @media (max-width: 860px){ .grid2{grid-template-columns:1fr} }
+
+    .grid3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    @media (max-width: 980px){ .grid3{grid-template-columns:1fr} }
+
+    .card{
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .card h2{margin:0 0 10px; font-size:22px; letter-spacing:-.3px}
+    .card p{margin:0; color:var(--muted); line-height:1.6}
+    .card h3{margin: 0 0 8px; font-size:16px}
+    .muted{color:var(--muted)}
+    .list{
+      margin: 12px 0 0;
+      padding:0;
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .li{
+      display:flex; gap:10px;
+      padding: 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+    }
+    .dot{
+      width:12px; height:12px; border-radius: 4px;
+      margin-top: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 6px rgba(94,234,212,.10);
+      flex: 0 0 auto;
+    }
+
+    /* ---------- programs ---------- */
+    .program{
+      border-radius: var(--radius);
+      overflow:hidden;
+      position:relative;
+      padding: 0;
+    }
+    .programTop{
+      padding: 16px 16px 12px;
+      display:flex; justify-content:space-between; align-items:flex-start; gap:10px;
+    }
+    .chip{
+      font-size:12px;
+      font-weight:900;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      white-space:nowrap;
+    }
+    .programBody{
+      padding: 0 16px 16px;
+      color: var(--muted);
+      line-height:1.6;
+    }
+    .programBar{
+      height: 6px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+      opacity:.85;
+    }
+
+    /* ---------- resources ---------- */
+    .resource{
+      display:flex; flex-direction:column; gap:10px;
+      padding: 16px;
+      border-radius: var(--radius);
+      text-decoration:none;
+      transition:.2s ease;
+    }
+    .resource:hover{
+      transform: translateY(-2px);
+      border-color: rgba(94,234,212,.22);
+      box-shadow: 0 0 0 8px rgba(94,234,212,.10), var(--shadow);
+    }
+    .resource strong{font-size:15px}
+    .resource span{color:var(--muted); font-size:13px; line-height:1.5}
+
+    /* ---------- footer ---------- */
+    footer{
+      padding: 30px 0 44px;
+      color: var(--muted2);
+      font-size: 13px;
+    }
+    .footGrid{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap: 14px;
+      align-items:start;
+    }
+    @media (max-width: 860px){ .footGrid{grid-template-columns:1fr} }
+    .footLinks{display:flex; gap:10px; flex-wrap:wrap}
+    .footLinks a{color: var(--muted); text-decoration:none; font-weight:800}
+    .footLinks a:hover{color: var(--text)}
+    .tiny{font-size:12px; color: rgba(255,255,255,.45); margin-top:10px}
+
+    /* ---------- reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce){
+      .reveal{transition:none; opacity:1; transform:none; filter:none}
+      .btn,.resource,nav a{transition:none}
+      html{scroll-behavior:auto}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">✚</div>
+        <div>
+          <strong>Subhash Saladi Initiative</strong>
+          <span>Medical advocacy • patient navigation • equity</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <a href="#mission">Mission</a>
+        <a href="#programs">Programs</a>
+        <a href="#impact">Impact</a>
+        <a href="#resources">Resources</a>
+        <a href="#partners">Partners</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="#donate">Support</a>
+      </nav>
+
+      <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    </div>
+
+    <div class="mobile" id="mobile">
+      <div class="panel glass">
+        <a href="#mission">Mission</a>
+        <a href="#programs">Programs</a>
+        <a href="#impact">Impact</a>
+        <a href="#resources">Resources</a>
+        <a href="#partners">Partners</a>
+        <a href="#contact">Contact</a>
+        <div class="ctaRow">
+          <a href="#volunteer">Volunteer</a>
+          <a class="primary" href="#donate">Support</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap heroGrid">
+      <div class="heroCard glass reveal">
+        <div class="heroKicker">🩺 Nonprofit initiative • Community-first</div>
+        <h1>Advocacy that helps people <span style="background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;">navigate care</span> and protect their rights.</h1>
+        <p class="heroSub">
+          The Subhash Saladi Initiative supports patients and families through complex medical systems—connecting them to
+          resources, clarifying options, and improving access through community education and policy-informed advocacy.
+        </p>
+
+        <div class="heroActions">
+          <a class="btn primary" href="#programs">Explore our programs</a>
+          <a class="btn" href="#volunteer">Volunteer</a>
+          <a class="btn" href="#resources">Get resources</a>
+        </div>
+
+        <div class="mini" aria-label="Focus areas">
+          <span class="pill">Patient navigation</span>
+          <span class="pill">Health equity</span>
+          <span class="pill">Community education</span>
+          <span class="pill">Advocacy training</span>
+        </div>
+      </div>
+
+      <!-- Non-AI photo (Wikimedia/Unsplash photography). Replace anytime. -->
+      <div class="photoCard glass reveal" aria-label="Community healthcare photo">
+        <img
+          src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1600&q=80"
+          alt="Clinician speaking with a patient (photography)"
+          loading="lazy"
+        />
+        <div class="photoShade" aria-hidden="true"></div>
+        <div class="photoOverlay">
+          <div class="impactRow">
+            <div class="impact">
+              <div class="num" data-count="250">0</div>
+              <div class="lab">Families supported</div>
+            </div>
+            <div class="impact">
+              <div class="num" data-count="18">0</div>
+              <div class="lab">Community workshops</div>
+            </div>
+            <div class="impact">
+              <div class="num" data-count="35">0</div>
+              <div class="lab">Partner referrals</div>
+            </div>
+          </div>
+          <div style="color:rgba(255,255,255,.65); font-weight:700; font-size:12px;">
+            *Example metrics — replace with real numbers.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- MISSION -->
+  <section id="mission">
+    <div class="wrap grid2">
+      <div class="card glass reveal">
+        <h2>Our mission</h2>
+        <p>
+          We empower patients to make informed decisions, access appropriate care, and feel supported through medical uncertainty—
+          especially when language barriers, insurance complexity, and fragmented systems make care harder to navigate.
+        </p>
+        <ul class="list">
+          <li class="li"><span class="dot"></span><div><strong>Clarity</strong><div class="muted">Explain options in plain language and help prepare for appointments.</div></div></li>
+          <li class="li"><span class="dot"></span><div><strong>Access</strong><div class="muted">Connect people to clinics, benefits, and community support.</div></div></li>
+          <li class="li"><span class="dot"></span><div><strong>Equity</strong><div class="muted">Center vulnerable communities and reduce barriers to care.</div></div></li>
+        </ul>
+      </div>
+
+      <div class="card glass reveal">
+        <h2>What we do</h2>
+        <p>
+          We combine direct support with community education and advocacy training—so individuals get help now, and communities gain
+          long-term capacity.
+        </p>
+        <div style="margin-top:14px" class="grid3">
+          <div class="glass card" style="padding:16px">
+            <h3>Patient navigation</h3>
+            <p class="muted">Referrals, appointment prep, care coordination, insurance basics.</p>
+          </div>
+          <div class="glass card" style="padding:16px">
+            <h3>Education</h3>
+            <p class="muted">Workshops on rights, preventive care, and how to use the system.</p>
+          </div>
+          <div class="glass card" style="padding:16px">
+            <h3>Advocacy skills</h3>
+            <p class="muted">Training students/volunteers to advocate ethically and effectively.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROGRAMS -->
+  <section id="programs">
+    <div class="wrap">
+      <div class="card glass reveal">
+        <h2>Programs</h2>
+        <p>These are designed to be realistic, scalable, and high-impact for a student-led nonprofit initiative.</p>
+      </div>
+
+      <div class="grid3" style="margin-top:14px">
+        <div class="program glass reveal">
+          <div class="programBar"></div>
+          <div class="programTop">
+            <div>
+              <h3>Care Companion Line</h3>
+              <p class="muted" style="margin:0">Guided support for navigating appointments and referrals.</p>
+            </div>
+            <span class="chip">Direct support</span>
+          </div>
+          <div class="programBody">
+            Volunteers help patients prepare questions, understand next steps, and connect to community resources.
+            (Not medical advice—navigation and support only.)
+          </div>
+        </div>
+
+        <div class="program glass reveal">
+          <div class="programBar"></div>
+          <div class="programTop">
+            <div>
+              <h3>Access Workshops</h3>
+              <p class="muted" style="margin:0">Community sessions on preventive care and patient rights.</p>
+            </div>
+            <span class="chip">Education</span>
+          </div>
+          <div class="programBody">
+            Short, bilingual-friendly workshops on insurance basics, screening, medication access, and how to communicate with care teams.
+          </div>
+        </div>
+
+        <div class="program glass reveal">
+          <div class="programBar"></div>
+          <div class="programTop">
+            <div>
+              <h3>Student Advocate Training</h3>
+              <p class="muted" style="margin:0">Ethical advocacy, trauma-informed communication, and referrals.</p>
+            </div>
+            <span class="chip">Capacity building</span>
+          </div>
+          <div class="programBody">
+            A structured curriculum (role-play + checklists) that prepares volunteers to support patients with empathy and boundaries.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- IMPACT -->
+  <section id="impact">
+    <div class="wrap grid2">
+      <div class="card glass reveal">
+        <h2>Impact you can measure</h2>
+        <p>
+          We track outcomes that reflect real-world improvement: successful referrals, appointment readiness, and resource connection—not vanity metrics.
+        </p>
+        <ul class="list">
+          <li class="li"><span class="dot"></span><div><strong>Navigation outcomes</strong><div class="muted">Completed referrals, follow-up attendance, resource connection rates.</div></div></li>
+          <li class="li"><span class="dot"></span><div><strong>Education outcomes</strong><div class="muted">Pre/post confidence, workshop attendance, continued engagement.</div></div></li>
+          <li class="li"><span class="dot"></span><div><strong>Volunteer outcomes</strong><div class="muted">Skills growth in communication, ethics, and systems literacy.</div></div></li>
+        </ul>
+      </div>
+
+      <div class="card glass reveal" style="overflow:hidden; padding:0">
+        <div style="padding:18px">
+          <h2>Stories over statistics</h2>
+          <p class="muted">A short, human story section helps your nonprofit feel real and trustworthy.</p>
+        </div>
+
+        <!-- Non-AI photo (photography). Replace anytime. -->
+        <div style="position:relative; height:260px;">
+          <img
+            src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1600&q=80"
+            alt="Healthcare team in a clinical setting (photography)"
+            style="width:100%; height:100%; object-fit:cover; display:block;"
+            loading="lazy"
+          />
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,10,18,.10), rgba(7,10,18,.88));"></div>
+          <div style="position:absolute; left:18px; right:18px; bottom:16px;">
+            <div class="glass" style="border-radius:18px; padding:14px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.06)">
+              <strong>Example impact story</strong>
+              <div class="muted" style="margin-top:4px">
+                “We helped a patient understand their referral process, prepare questions for their specialist visit, and connect to a transportation resource.”
+                <span style="color:rgba(255,255,255,.45)">— replace with real stories (no identifying info).</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- RESOURCES -->
+  <section id="resources">
+    <div class="wrap">
+      <div class="card glass reveal">
+        <h2>Resources</h2>
+        <p>Put your most useful materials here: appointment prep sheets, rights guides, clinic directories, and workshop slides.</p>
+      </div>
+
+      <div class="grid3" style="margin-top:14px">
+        <a class="resource glass reveal" href="#" onclick="fakeDownload(event,'Appointment-Prep-Checklist.pdf')">
+          <strong>Appointment Prep Checklist</strong>
+          <span>Questions to ask, medication list template, and how to describe symptoms clearly.</span>
+        </a>
+
+        <a class="resource glass reveal" href="#" onclick="fakeDownload(event,'Patient-Rights-Quick-Guide.pdf')">
+          <strong>Patient Rights Quick Guide</strong>
+          <span>Consent basics, interpreting services, and how to request clear explanations.</span>
+        </a>
+
+        <a class="resource glass reveal" href="#" onclick="fakeDownload(event,'Community-Clinics-Directory.pdf')">
+          <strong>Community Clinics Directory</strong>
+          <span>Local low-cost clinics, transportation resources, and support hotlines (customize by city).</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PARTNERS -->
+  <section id="partners">
+    <div class="wrap grid2">
+      <div class="card glass reveal">
+        <h2>Partners</h2>
+        <p>
+          We collaborate with clinics, nonprofits, student organizations, and community leaders to create reliable referral pathways.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px">
+          <span class="pill">Community clinics</span>
+          <span class="pill">Advocacy nonprofits</span>
+          <span class="pill">Student orgs</span>
+          <span class="pill">Public health groups</span>
+          <span class="pill">Faith/community leaders</span>
+        </div>
+      </div>
+
+      <div class="card glass reveal" id="volunteer">
+        <h2>Volunteer</h2>
+        <p>
+          We train volunteers in ethical advocacy, boundaries, and trauma-informed communication. If you want meaningful service work with clear impact,
+          this is it.
+        </p>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn primary" href="#contact">Join the team</a>
+          <a class="btn" href="#programs">See roles</a>
+        </div>
+        <p class="muted" style="margin-top:12px; font-size:13px">
+          Tip: If this is for a school submission, add a Google Form link here for volunteer interest.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- DONATE / SUPPORT -->
+  <section id="donate">
+    <div class="wrap">
+      <div class="card glass reveal" style="border-radius: 26px; padding: 22px; overflow:hidden; position:relative">
+        <div style="position:absolute; inset:-2px; background:
+          radial-gradient(900px 260px at 20% 0%, rgba(94,234,212,.14), transparent 60%),
+          radial-gradient(900px 260px at 90% 30%, rgba(96,165,250,.12), transparent 60%);
+          pointer-events:none;"></div>
+
+        <div style="position:relative; display:grid; grid-template-columns: 1.2fr .8fr; gap:14px; align-items:center">
+          <div>
+            <h2 style="margin:0 0 10px">Support the work</h2>
+            <p class="muted" style="margin:0">
+              Donations support training materials, workshop printing, transportation resource connections, and community outreach.
+              Replace this section with your real donation method (Venmo, Givebutter, Stripe, etc.).
+            </p>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn primary" href="#" onclick="alert('Add your real donation link here (Stripe/Givebutter/Venmo).')">Donate</a>
+              <a class="btn" href="#contact">Sponsor / Partner</a>
+            </div>
+          </div>
+
+          <div class="glass" style="position:relative; border-radius: 22px; padding: 16px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.06)">
+            <strong>Funding priorities</strong>
+            <ul style="margin:10px 0 0; padding-left: 18px; color: var(--muted); line-height:1.7">
+              <li>Workshop materials + translation</li>
+              <li>Volunteer training + checklists</li>
+              <li>Community resource directory</li>
+              <li>Patient navigation infrastructure</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap grid2">
+      <div class="card glass reveal">
+        <h2>Contact</h2>
+        <p>Replace with your real email and links. Keep it professional and simple.</p>
+
+        <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px">
+          <a class="btn primary" href="mailto:youremail@example.com">Email us</a>
+          <a class="btn" href="#" onclick="alert('Add a real volunteer form link here.')">Volunteer form</a>
+          <a class="btn" href="#" onclick="alert('Add a real partner inquiry link here.')">Partner inquiry</a>
+        </div>
+
+        <div class="muted" style="margin-top:12px; font-size:13px">
+          Note: If this is a public site, avoid collecting sensitive patient info via forms. Use secure pathways and clear privacy language.
+        </div>
+      </div>
+
+      <div class="card glass reveal">
+        <h2>Quick info</h2>
+        <p class="muted">You can customize these for your city/school.</p>
+
+        <div style="margin-top:14px" class="grid3">
+          <div class="glass card" style="padding:16px">
+            <h3>Location</h3>
+            <p class="muted">Austin, TX (example)</p>
+          </div>
+          <div class="glass card" style="padding:16px">
+            <h3>Focus</h3>
+            <p class="muted">Navigation • education • equity</p>
+          </div>
+          <div class="glass card" style="padding:16px">
+            <h3>Status</h3>
+            <p class="muted">Student-led initiative</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footGrid">
+    <div class="reveal">
+      <div style="display:flex; align-items:center; gap:10px">
+        <div class="logo" aria-hidden="true" style="width:34px;height:34px;border-radius:12px">✚</div>
+        <div>
+          <strong>Subhash Saladi Initiative</strong>
+          <div class="tiny">Medical advocacy and patient navigation.</div>
+        </div>
+      </div>
+
+      <div class="tiny" style="margin-top:12px">
+        Image credits: this template uses external photography links (Unsplash). Swap images anytime with your own photos or public-domain sources.
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="footLinks">
+        <a href="#mission">Mission</a>
+        <a href="#programs">Programs</a>
+        <a href="#resources">Resources</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="tiny" style="margin-top:10px">
+        © <span id="year"></span> Subhash Saladi Initiative • Built for submission/demo
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.documentElement.style.scrollBehavior = "smooth";
+
+  // Mobile menu toggle
+  const burger = document.getElementById("burger");
+  const mobile = document.getElementById("mobile");
+  let open = false;
+  burger?.addEventListener("click", () => {
+    open = !open;
+    mobile.style.display = open ? "block" : "none";
+    burger.textContent = open ? "✕" : "☰";
+  });
+  // Close mobile menu on link click
+  mobile?.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => {
+      open = false; mobile.style.display="none"; burger.textContent="☰";
+    });
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) e.target.classList.add("show");
+    });
+  }, { threshold: 0.16 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // Animated counters
+  function animateCount(el){
+    const target = Number(el.dataset.count || 0);
+    const start = 0;
+    const dur = 1200;
+    const t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min((t - t0)/dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = Math.round(start + (target - start)*eased);
+      el.textContent = val.toLocaleString();
+      if(p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting && !e.target.dataset.ran){
+        e.target.dataset.ran = "1";
+        animateCount(e.target);
+      }
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll("[data-count]").forEach(el => countIO.observe(el));
+
+  // Footer year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Fake downloads (replace with real PDF links later)
+  function fakeDownload(e, name){
+    e.preventDefault();
+    alert("Replace this with a real file link for: " + name);
+  }
+  window.fakeDownload = fakeDownload;
+</script>
+
+</body>
+</html>
